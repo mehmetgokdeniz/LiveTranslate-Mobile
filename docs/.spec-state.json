@@ -1,0 +1,15 @@
+{
+  "specForgeVersion": "1.0.0",
+  "projectName": "LiveTranslate Mobile",
+  "platform": "mobile",
+  "profile": "full",
+  "conversationLanguage": "tr",
+  "docsLanguage": "en",
+  "status": "READY_TO_CODE",
+  "currentPhase": 4,
+  "completedPhases": [1, 2, 3, 4],
+  "stackSummary": "Android Native (Kotlin 2.x, Jetpack Compose, Hilt, Room, DataStore, OkHttp WSS, NDK/JNI libopus + ONNX Silero VAD Lite) + Monorepo Backend (Python 3.12 FastAPI Gateway, SQLAlchemy 2.0 Async, Alembic, PostgreSQL 16, Redis 7, CUDA WhisperLiveKit Worker)",
+  "verifyCommand": "./scripts/verify.ps1",
+  "updatedAt": "2026-11-28T02:38:00+03:00",
+  "unlockedAt": "2026-11-28T02:38:00+03:00"
+}

@@ -1,0 +1,17 @@
+# LiveTranslate Mobile — Cursor Rules (Mirror of AGENTS.md)
+
+Read `AGENTS.md` and `docs/README.md` before writing or editing any code. `docs/` is the Single Source of Truth.
+
+## Core Commandments
+1. **Strict Types:** Python `mypy --strict` (zero `Any` at boundaries); Kotlin null-safe (zero `!!`, immutable `data class` / `sealed interface`).
+2. **Strict Validation:** Pydantic v2 (`extra="forbid"`, `strict=True`) on all Python boundaries; `kotlinx.serialization` strict DTOs on Android.
+3. **Ubiquitous Language:** Use exact canonical identifiers from `docs/GLOSSARY.md`. Ban forbidden synonyms.
+4. **Zero Audio Persistence:** Never save raw PCM/Opus audio or video frames to disk, Room, PostgreSQL, Redis, or logs.
+5. **Server-Side Integer Quotas:** Compute `speech_active_seconds` strictly server-side with `int`/`BIGINT` inside `async with session.begin():` + `FOR UPDATE` + immutable `quota_ledger_entries`.
+6. **Real-Time Audio Thread:** Zero heap allocations and zero DB/UI blocking inside the `20 ms` capture/DRM/Silero VAD/JNI `libopus` loop.
+7. **UI & Overlay Fidelity:** Obey `docs/05_UI_UX_DESIGN.md` exact OLED Dark-First tokens, vertical/landscape overlay geometry, and `FLAG_NOT_TOUCHABLE` Click-Through Lock.
+8. **File Cap <= 200 Lines:** Keep Composables, ViewModels, Routers, and Services `<= 200` lines; zero business logic in UI or Routers.
+9. **Anti-IDOR RBAC:** Scope every Cloud query by JWT `sub`; mask cross-tenant access as `404 RESOURCE_NOT_FOUND`.
+10. **Mandatory Tests:** 100% unit/integration coverage on quota math, DRM 150-frame detector, Ring Buffer, Silero 512<->320 adapter, FSM forbidden transitions, RBAC, and LLM `2,500 ms` fallback.
+11. **Sequential Slices & Verify Gate:** Follow `docs/07_IMPLEMENTATION_PLAN.md` in order. Run `./scripts/verify.ps1` (or `verify.sh`) before checking off any `[x]`.
+12. **Closing Report:** End every slice with **Done / Remaining / Global Progress (%)** and keep `docs/PROD_CONFIG.md` enforced.

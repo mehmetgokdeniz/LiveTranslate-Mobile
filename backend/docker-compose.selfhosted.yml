@@ -1,0 +1,30 @@
+# One-command Self-Hosted RTX PC Stack (Zero PostgreSQL, Zero Cloud Account, Zero Quota)
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile.cuda
+    environment:
+      APP_ENV: production
+      AUTH_MODE: self_hosted
+      SELF_HOSTED_API_KEY: ${SELF_HOSTED_API_KEY:-}
+      WLK_ASR_BACKEND: ${WLK_ASR_BACKEND:-simulstreaming}
+      WLK_WHISPER_MODEL: ${WLK_WHISPER_MODEL:-large-v3-turbo}
+      WLK_MAX_CONCURRENT_SESSIONS: ${WLK_MAX_CONCURRENT_SESSIONS:-2}
+      NLLW_ENABLED: "true"
+      HYBRID_LLM_ENABLED: ${HYBRID_LLM_ENABLED:-false}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-http://host.docker.internal:8002/v1}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-EMPTY}
+      OPENAI_COMPAT_MODEL: ${OPENAI_COMPAT_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      HYBRID_LLM_TIMEOUT_MS: "2500"
+    ports:
+      - "8001:8001"
+    tmpfs:
+      - /tmp:size=256m,noexec,nosuid
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

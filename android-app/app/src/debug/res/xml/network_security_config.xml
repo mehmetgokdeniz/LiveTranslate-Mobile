@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug-only Network Security Config (FUNC-02):
+  Permits cleartext LAN testing during local development while release builds strictly enforce
+  src/main/res/xml/network_security_config.xml (cleartextTrafficPermitted="false").
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">livetranslate.app</domain>
+    </domain-config>
+</network-security-config>

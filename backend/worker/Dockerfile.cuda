@@ -1,0 +1,33 @@
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app:/app/shared
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.12 \
+    python3.12-venv \
+    python3-pip \
+    libopus0 \
+    ffmpeg \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+COPY shared/ ./shared/
+COPY worker/ ./worker/
+
+# Install backend dependencies plus CUDA WhisperLiveKit + opuslib runtime
+RUN python3.12 -m pip install --no-cache-dir --upgrade pip \
+    && python3.12 -m pip install --no-cache-dir . opuslib whisperlivekit
+
+RUN useradd --create-home --shell /bin/bash workeruser
+USER workeruser
+
+EXPOSE 8001
+
+# Privacy invariant: mount /tmp as RAM-only tmpfs in docker-compose; zero raw audio persisted.
+CMD ["uvicorn", "worker.app.main:create_worker_app", "--factory", "--host", "0.0.0.0", "--port", "8001"]

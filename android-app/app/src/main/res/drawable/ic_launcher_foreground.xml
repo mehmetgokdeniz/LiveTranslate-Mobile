@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer golden caramel ring (#C27C3A) + deep plum badge (#5D1142) -->
+    <path
+        android:fillColor="#FFC27C3A"
+        android:pathData="M34,24 h40 a10,10 0 0,1 10,10 v40 a10,10 0 0,1 -10,10 h-40 a10,10 0 0,1 -10,-10 v-40 a10,10 0 0,1 10,-10 z" />
+    <path
+        android:fillColor="#FF5D1142"
+        android:pathData="M35.5,25.5 h37 a8.5,8.5 0 0,1 8.5,8.5 v37 a8.5,8.5 0 0,1 -8.5,8.5 h-37 a8.5,8.5 0 0,1 -8.5,-8.5 v-37 a8.5,8.5 0 0,1 8.5,-8.5 z" />
+
+    <!-- Sunset Orange-Red (#EE471D) live video play symbol -->
+    <path
+        android:fillColor="#FFEE471D"
+        android:pathData="M43,35 L61,45 L43,55 Z" />
+
+    <!-- Rose Magenta (#B6315C) & Crimson (#D9323C) audio wave bars -->
+    <path
+        android:fillColor="#FFB6315C"
+        android:pathData="M65,39 h3.5 v12 h-3.5 z" />
+    <path
+        android:fillColor="#FFD9323C"
+        android:pathData="M71,35 h3.5 v20 h-3.5 z" />
+
+    <!-- Floating Subtitle Bars (#FAE4E6 & #C27C3A) -->
+    <path
+        android:fillColor="#FFFAE4E6"
+        android:pathData="M34,62 h40 a2,2 0 0,1 2,2 v2.5 a2,2 0 0,1 -2,2 h-40 a2,2 0 0,1 -2,-2 v-2.5 a2,2 0 0,1 2,-2 z" />
+    <path
+        android:fillColor="#FFC27C3A"
+        android:pathData="M40,71 h28 a2,2 0 0,1 2,2 v2 a2,2 0 0,1 -2,2 h-28 a2,2 0 0,1 -2,-2 v-2 a2,2 0 0,1 2,-2 z" />
+</vector>

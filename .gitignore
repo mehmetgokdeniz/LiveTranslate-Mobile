@@ -1,0 +1,61 @@
+# ==============================================================================
+# LiveTranslate Mobile — Hardened Git Ignore Rules
+# Protects .env files, API keys, Firebase configs, keystores, and local paths.
+# ==============================================================================
+
+# Environment & Secrets (Strictly Hidden)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+**/google-services*.json
+!**/google-services.json.example
+*service_account*.json
+*credentials*.json
+*secret*.json
+
+# Python / Backend
+backend/.venv/
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage
+**/.coverage.*
+**/htmlcov/
+
+# Android / Gradle / NDK (Prevents local machine paths from leaking)
+android-app/.gradle/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+android-app/build/
+android-app/app/build/
+**/build/
+android-app/.cxx/
+android-app/app/.cxx/
+**/.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.iml
+.idea/
+**/.idea/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

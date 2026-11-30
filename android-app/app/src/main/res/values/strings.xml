@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Canlı Çeviri</string>
+    <string name="tile_label_live_translate">Canlı Çeviri</string>
+    <string name="notification_channel_name">Canlı Altyazı Çevirisi</string>
+    <string name="notification_channel_desc">Aktif video altyazı çevirisi kontrolleri</string>
+    <string name="notif_title_active">Canlı Video Çevirisi Aktif</string>
+    <string name="notif_status_streaming">Uygulama sesi çevriliyor…</string>
+    <string name="notif_status_paused">Duraklatıldı</string>
+    <string name="notif_status_idle_sleep">Uyku modu (konuşma bekleniyor)</string>
+    <string name="notif_status_drm_blocked">DRM korumalı ses algılandı</string>
+    <string name="notif_status_reconnecting">Yeniden bağlanılıyor…</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_resume">Devam Et</string>
+    <string name="action_lock_overlay">Kilitle</string>
+    <string name="action_unlock_overlay">Kilidi Aç</string>
+    <string name="action_stop">Durdur</string>
+</resources>

@@ -1,0 +1,18 @@
+# TestForge SEC-04: Exclude virtualenvs, caches, tests & secrets from Docker build context
+.git/
+.venv/
+.env
+.env.*
+**/__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+tests/
+*.sqlite3
+*.db
+*.pem
+*.key
+*service_account*.json

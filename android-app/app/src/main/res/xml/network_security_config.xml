@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Personal Edition Network Security Config:
+  Permits both wss:// (Tailscale / Cloudflare Tunnel) and ws:// (local Wi-Fi LAN / PC server)
+  so personal self-hosted servers work seamlessly on release & debug builds.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
